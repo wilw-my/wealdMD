@@ -18,4 +18,4 @@
 - 应用图标（蓝底「M + 下箭头」）
 - 便携版 exe 打包（electron-builder）
 
-[1.0.0]: https://github.com/wilw_/wealdMD/releases/tag/v1.0.0
+[1.0.0]: https://github.com/wilw-my/wealdMD/releases/tag/v1.0.0
