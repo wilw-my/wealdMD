@@ -12,6 +12,20 @@ let mainWindow = null;
 let splashWindow = null;  // 启动屏窗口
 let dirty = false;        // 是否存在未保存修改
 let forceClose = false;   // 确认“不保存”后强制关闭
+let startupFilePath = null; // 命令行传入的文件路径
+
+// 从命令行参数中解析文件路径（支持 `wealdMD.exe file.md` 方式直接打开）
+function parseFileArg(argv) {
+  for (let i = 1; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!arg || arg === '.' || arg.startsWith('-')) continue;
+    if (arg.endsWith('.asar')) continue;
+    try {
+      if (fs.existsSync(arg)) return path.resolve(arg);
+    } catch (_) { /* ignore */ }
+  }
+  return null;
+}
 
 // ---------- 启动屏 ----------
 function createSplashWindow() {
@@ -48,7 +62,7 @@ function createWindow() {
     height: 820,
     minWidth: 720,
     minHeight: 480,
-    title: 'Markdown 渲染器',
+    title: 'wealdMD',
     backgroundColor: '#ffffff',
     show: false, // 先隐藏，等启动屏结束再显示
     webPreferences: {
@@ -188,7 +202,7 @@ function buildMenu() {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: '关于',
-              message: 'Markdown 渲染器',
+              message: 'wealdMD',
               detail:
                 '一个轻量的桌面 Markdown 渲染器。\n\n功能：\n  · 分屏实时预览\n  · 代码高亮（highlight.js）\n  · 导出 HTML / PDF\n\n快捷键：\n  Ctrl+O       打开文件\n  Ctrl+S       保存\n  Ctrl+Shift+S 另存为\n  Ctrl+1/2/3   切换 编辑/分屏/预览 模式',
             });
@@ -253,7 +267,7 @@ async function handleExportPdf(html, defaultName) {
   });
   if (canceled || !filePath) return null;
 
-  const tmpPath = path.join(app.getPath('temp'), 'md-renderer-print.html');
+  const tmpPath = path.join(app.getPath('temp'), 'wealdmd-print.html');
   fs.writeFileSync(tmpPath, html, 'utf-8');
 
   const printWin = new BrowserWindow({
@@ -296,6 +310,19 @@ function registerIpc() {
     }
   });
 
+  // 命令行启动时传入的文件路径
+  ipcMain.handle('get-startup-file', () => startupFilePath);
+
+  // 按路径打开文件（命令行 / 二次启动传入）
+  ipcMain.handle('open-file-by-path', (_e, filePath) => {
+    try {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      return { filePath, content };
+    } catch (_) {
+      return null;
+    }
+  });
+
   ipcMain.handle('open-file', () => handleOpenFile());
   ipcMain.handle('save-file', (_e, filePath, content) => handleSaveFile(filePath, content));
   ipcMain.handle('save-file-as', (_e, content, defaultName) => handleSaveAs(content, defaultName));
@@ -332,16 +359,34 @@ function registerIpc() {
   });
 }
 
-app.whenReady().then(() => {
-  registerIpc();
-  buildMenu();
-  createSplashWindow();
-  createWindow();
+// 解析命令行参数（支持 `wealdMD.exe file.md` 直接打开文件）
+startupFilePath = parseFileArg(process.argv);
 
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+// 单实例：再次运行 `wealdMD.exe file.md` 时，把文件传给已运行的实例
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) {
+  app.quit();
+} else {
+  app.on('second-instance', (_event, argv) => {
+    const filePath = parseFileArg(argv);
+    if (filePath && mainWindow) {
+      mainWindow.webContents.send('open-file-path', filePath);
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
   });
-});
+
+  app.whenReady().then(() => {
+    registerIpc();
+    buildMenu();
+    createSplashWindow();
+    createWindow();
+
+    app.on('activate', () => {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
+  });
+}
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();

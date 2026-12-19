@@ -78,7 +78,7 @@ function setDirty(value) {
 function updateTitle() {
   const base = currentFilePath ? basename(currentFilePath) : '未命名';
   const mark = dirty ? '● ' : '';
-  window.mdAPI.updateTitle(mark + base + ' - Markdown 渲染器');
+  window.mdAPI.updateTitle(mark + base + ' - wealdMD');
 }
 
 function updateStatus() {
@@ -104,6 +104,18 @@ async function newDoc() {
 
 async function openFile() {
   const result = await window.mdAPI.openFile();
+  if (!result) return;
+  currentFilePath = result.filePath;
+  editor.value = result.content;
+  renderPreview();
+  setDirty(false);
+  updateStatus();
+  editor.focus();
+}
+
+// 直接打开指定路径的文件（命令行 `wealdMD.exe file.md` 或二次启动传入）
+async function openFileByPath(filePath) {
+  const result = await window.mdAPI.openFileByPath(filePath);
   if (!result) return;
   currentFilePath = result.filePath;
   editor.value = result.content;
@@ -283,4 +295,19 @@ async function loadDefaultDoc() {
   updateStatus();
 }
 
-loadDefaultDoc();
+// 优先打开命令行传入的文件；否则打开默认示例 example.md
+async function loadStartup() {
+  const startupFile = await window.mdAPI.getStartupFile();
+  if (startupFile) {
+    await openFileByPath(startupFile);
+  } else {
+    await loadDefaultDoc();
+  }
+}
+
+loadStartup();
+
+// 已运行实例接收命令行打开的后续文件
+window.mdAPI.onOpenFilePath((filePath) => {
+  openFileByPath(filePath);
+});

@@ -1,4 +1,4 @@
-# Markdown 渲染器
+# wealdMD
 
 欢迎使用！这是一个桌面 Markdown 渲染器，支持**分屏实时预览**、代码高亮，以及导出 HTML / PDF。
 

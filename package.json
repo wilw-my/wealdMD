@@ -1,13 +1,13 @@
 {
-  "name": "md-renderer",
+  "name": "wealdmd",
   "version": "1.0.0",
-  "description": "一个桌面 Markdown 渲染器：分屏实时预览、代码高亮、导出 HTML / PDF",
+  "description": "wealdMD — 桌面 Markdown 渲染器：分屏实时预览、代码高亮、导出 HTML / PDF",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --x64"
   },
-  "author": "WorkBuddy",
+  "author": "wilw-my",
   "license": "MIT",
   "devDependencies": {
     "electron": "^33.0.0",
@@ -16,8 +16,8 @@
     "@highlightjs/cdn-assets": "^11.10.0"
   },
   "build": {
-    "appId": "com.workbuddy.mdrenderer",
-    "productName": "MarkdownRenderer",
+    "appId": "com.wealdmd.app",
+    "productName": "wealdMD",
     "directories": {
       "output": "bin"
     },
@@ -43,7 +43,7 @@
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "MarkdownRenderer-${version}.exe"
+      "artifactName": "wealdMD-${version}.exe"
     }
   }
 }

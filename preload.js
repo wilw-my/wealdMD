@@ -22,6 +22,19 @@ contextBridge.exposeInMainWorld('mdAPI', {
   // 读取默认示例文档 example.md
   getDefaultDoc: () => ipcRenderer.invoke('get-default-doc'),
 
+  // 命令行传入的启动文件路径
+  getStartupFile: () => ipcRenderer.invoke('get-startup-file'),
+
+  // 按路径打开文件
+  openFileByPath: (filePath) => ipcRenderer.invoke('open-file-by-path', filePath),
+
+  // 监听主进程传来的“用命令行打开文件”事件
+  onOpenFilePath: (callback) => {
+    const listener = (_event, filePath) => callback(filePath);
+    ipcRenderer.on('open-file-path', listener);
+    return () => ipcRenderer.removeListener('open-file-path', listener);
+  },
+
   // 通知主进程未保存状态
   setDirty: (value) => ipcRenderer.send('set-dirty', value),
 
