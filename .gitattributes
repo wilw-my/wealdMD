@@ -1,0 +1,16 @@
+# 统一换行符与文本处理
+* text=auto
+
+# 源代码统一使用 LF
+*.js   text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+
+# Windows 批处理脚本使用 CRLF
+*.bat  text eol=crlf
+
+# 二进制文件
+*.ico  binary
+*.png  binary
