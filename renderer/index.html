@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' data: blob:; img-src * data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src * data:;">
+  <title>Markdown 渲染器</title>
+  <link rel="stylesheet" href="vendor/github.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="markdown.css">
+</head>
+<body class="mode-split">
+
+  <!-- 工具栏 -->
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <button class="btn" id="btn-new" title="新建文档 (Ctrl+N)">新建</button>
+      <button class="btn" id="btn-open" title="打开文件 (Ctrl+O)">打开</button>
+      <button class="btn" id="btn-save" title="保存 (Ctrl+S)">保存</button>
+      <button class="btn" id="btn-save-as" title="另存为 (Ctrl+Shift+S)">另存为</button>
+    </div>
+
+    <div class="toolbar-group toolbar-center">
+      <div class="mode-switch" role="tablist">
+        <button class="mode-btn" data-mode="edit" title="编辑模式 (Ctrl+1)">编辑</button>
+        <button class="mode-btn active" data-mode="split" title="分屏模式 (Ctrl+2)">分屏</button>
+        <button class="mode-btn" data-mode="preview" title="预览模式 (Ctrl+3)">预览</button>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn" id="btn-export-html" title="导出为 HTML (Ctrl+Shift+E)">导出 HTML</button>
+      <button class="btn" id="btn-export-pdf" title="导出为 PDF (Ctrl+Shift+P)">导出 PDF</button>
+    </div>
+  </header>
+
+  <!-- 工作区 -->
+  <main class="workspace">
+    <section class="pane editor-pane" id="editor-pane">
+      <textarea id="editor" spellcheck="false" placeholder="在此输入 Markdown 内容…"></textarea>
+    </section>
+    <div class="divider" id="divider" title="拖拽调整分屏比例"></div>
+    <section class="pane preview-pane" id="preview-pane">
+      <article class="markdown-body" id="preview"></article>
+    </section>
+  </main>
+
+  <!-- 状态栏 -->
+  <footer class="statusbar">
+    <span class="status-file" id="status-file">未命名</span>
+    <span class="status-meta">
+      <span id="status-words">0 字</span>
+      <span class="dot">·</span>
+      <span id="status-lines">0 行</span>
+    </span>
+  </footer>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

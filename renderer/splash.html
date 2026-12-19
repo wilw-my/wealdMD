@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' data:; img-src 'self' data:;">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .logo {
+      width: 340px;
+      height: auto;
+      animation: rise 0.5s ease;
+    }
+    .name {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #57606a;
+      letter-spacing: 3px;
+      animation: rise 0.5s ease 0.1s backwards;
+    }
+    .version {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9aa2ab;
+      animation: rise 0.5s ease 0.16s backwards;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <img class="logo" src="weald-logo.png" alt="WEALD">
+  <div class="name">Markdown 渲染器</div>
+  <div class="version">v1.0.0</div>
+</body>
+</html>
