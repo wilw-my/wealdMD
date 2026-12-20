@@ -36,14 +36,25 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "msi",
           "arch": ["x64"]
         }
       ],
       "icon": "build/icon.ico"
     },
-    "portable": {
-      "artifactName": "wealdMD-${version}.exe"
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "wealdMD-Setup-${version}.exe"
+    },
+    "msi": {
+      "artifactName": "wealdMD-${version}.msi"
     }
   }
 }
