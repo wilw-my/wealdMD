@@ -2,12 +2,16 @@
   "name": "wealdmd",
   "version": "1.0.0",
   "description": "wealdMD — 桌面 Markdown 渲染器：分屏实时预览、代码高亮、导出 HTML / PDF",
+  "homepage": "https://github.com/wilw-my/wealdMD",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --x64"
   },
-  "author": "wilw-my",
+  "author": {
+    "name": "wilw-my",
+    "email": "2956604935@qq.com"
+  },
   "license": "MIT",
   "devDependencies": {
     "electron": "^33.0.0",
@@ -55,6 +59,21 @@
     },
     "msi": {
       "artifactName": "wealdMD-${version}.msi"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "artifactName": "wealdMD-${version}-${arch}.${ext}"
     }
   }
 }

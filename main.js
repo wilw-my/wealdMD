@@ -6,7 +6,10 @@ const fs = require('fs');
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-gpu-compositing');
-app.commandLine.appendSwitch('no-sandbox');
+// 仅在 Windows 沙箱环境下禁用 Chromium 沙箱；Linux/macOS 保留沙箱更安全
+if (process.platform === 'win32') {
+  app.commandLine.appendSwitch('no-sandbox');
+}
 
 let mainWindow = null;
 let splashWindow = null;  // 启动屏窗口
