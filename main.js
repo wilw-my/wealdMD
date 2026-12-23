@@ -17,6 +17,36 @@ let dirty = false;        // 是否存在未保存修改
 let forceClose = false;   // 确认“不保存”后强制关闭
 let startupFilePath = null; // 命令行传入的文件路径
 
+// ---------- 国际化 ----------
+let currentLang = 'zh-CN';
+let localeDict = null; // 主进程语言字典（菜单 / 对话框）
+
+function loadLocaleDict(lang) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'renderer', 'locales', lang + '.json'), 'utf-8'));
+  } catch (_) {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(__dirname, 'renderer', 'locales', 'zh-CN.json'), 'utf-8'));
+    } catch (_) {
+      return {};
+    }
+  }
+}
+
+function t(key) {
+  const v = key.split('.').reduce((o, k) => (o && o[k] !== undefined ? o[k] : undefined), localeDict);
+  return v === undefined ? key : v;
+}
+
+function applyLanguage(lang, notifyRenderer) {
+  currentLang = lang;
+  localeDict = loadLocaleDict(lang);
+  buildMenu();
+  if (notifyRenderer && mainWindow) {
+    mainWindow.webContents.send('language-changed', lang);
+  }
+}
+
 // 从命令行参数中解析文件路径（支持 `wealdMD.exe file.md` 方式直接打开）
 function parseFileArg(argv) {
   for (let i = 1; i < argv.length; i++) {
@@ -99,10 +129,10 @@ function createWindow() {
 
     const choice = dialog.showMessageBoxSync(mainWindow, {
       type: 'warning',
-      title: '未保存的修改',
-      message: '当前文档有未保存的修改。',
-      detail: '是否在关闭前保存？',
-      buttons: ['保存', '不保存', '取消'],
+      title: t('dialog.unsavedTitle'),
+      message: t('dialog.unsavedMessage'),
+      detail: t('dialog.unsavedDetail'),
+      buttons: [t('dialog.save'), t('dialog.dontSave'), t('dialog.cancel')],
       defaultId: 0,
       cancelId: 2,
       noLink: true,
@@ -131,83 +161,91 @@ function buildMenu() {
   const template = [
     ...(isMac ? [{ role: 'appMenu' }] : []),
     {
-      label: '文件',
+      label: t('menu.file'),
       submenu: [
         {
-          label: '新建',
+          label: t('menu.new'),
           accelerator: 'CmdOrCtrl+N',
           click: () => mainWindow.webContents.send('menu', 'new'),
         },
         {
-          label: '打开…',
+          label: t('menu.open'),
           accelerator: 'CmdOrCtrl+O',
           click: () => mainWindow.webContents.send('menu', 'open'),
         },
         { type: 'separator' },
         {
-          label: '保存',
+          label: t('menu.save'),
           accelerator: 'CmdOrCtrl+S',
           click: () => mainWindow.webContents.send('menu', 'save'),
         },
         {
-          label: '另存为…',
+          label: t('menu.saveAs'),
           accelerator: 'CmdOrCtrl+Shift+S',
           click: () => mainWindow.webContents.send('menu', 'save-as'),
         },
         { type: 'separator' },
         {
-          label: '导出为 HTML…',
+          label: t('menu.exportHtml'),
           accelerator: 'CmdOrCtrl+Shift+E',
           click: () => mainWindow.webContents.send('menu', 'export-html'),
         },
         {
-          label: '导出为 PDF…',
+          label: t('menu.exportPdf'),
           accelerator: 'CmdOrCtrl+Shift+P',
           click: () => mainWindow.webContents.send('menu', 'export-pdf'),
         },
         { type: 'separator' },
-        isMac ? { role: 'close', label: '关闭窗口' } : { role: 'quit', label: '退出' },
+        isMac ? { role: 'close', label: t('menu.close') } : { role: 'quit', label: t('menu.quit') },
       ],
     },
     {
-      label: '视图',
+      label: t('menu.view'),
       submenu: [
         {
-          label: '编辑模式',
+          label: t('menu.editMode'),
           accelerator: 'CmdOrCtrl+1',
           click: () => mainWindow.webContents.send('menu', 'mode-edit'),
         },
         {
-          label: '分屏模式',
+          label: t('menu.splitMode'),
           accelerator: 'CmdOrCtrl+2',
           click: () => mainWindow.webContents.send('menu', 'mode-split'),
         },
         {
-          label: '预览模式',
+          label: t('menu.previewMode'),
           accelerator: 'CmdOrCtrl+3',
           click: () => mainWindow.webContents.send('menu', 'mode-preview'),
         },
         { type: 'separator' },
-        { role: 'reload', label: '重新加载' },
-        { role: 'toggleDevTools', label: '开发者工具' },
+        { role: 'reload', label: t('menu.reload') },
+        { role: 'toggleDevTools', label: t('menu.devTools') },
         { type: 'separator' },
-        { role: 'resetZoom', label: '实际大小' },
-        { role: 'zoomIn', label: '放大' },
-        { role: 'zoomOut', label: '缩小' },
+        { role: 'resetZoom', label: t('menu.resetZoom') },
+        { role: 'zoomIn', label: t('menu.zoomIn') },
+        { role: 'zoomOut', label: t('menu.zoomOut') },
       ],
     },
     {
-      label: '帮助',
+      label: t('menu.language'),
+      submenu: [
+        { label: t('lang.zh-CN'), type: 'radio', checked: currentLang === 'zh-CN', click: () => applyLanguage('zh-CN', true) },
+        { label: t('lang.zh-TW'), type: 'radio', checked: currentLang === 'zh-TW', click: () => applyLanguage('zh-TW', true) },
+        { label: t('lang.en'), type: 'radio', checked: currentLang === 'en', click: () => applyLanguage('en', true) },
+        { label: t('lang.ja'), type: 'radio', checked: currentLang === 'ja', click: () => applyLanguage('ja', true) },
+      ],
+    },
+    {
+      label: t('menu.help'),
       submenu: [
         {
-          label: '关于',
+          label: t('menu.about'),
           click: () => {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
-              title: '关于',
+              title: t('dialog.aboutTitle'),
               message: 'wealdMD',
-              detail:
-                '一个轻量的桌面 Markdown 渲染器。\n\n功能：\n  · 分屏实时预览\n  · 代码高亮（highlight.js）\n  · 导出 HTML / PDF\n\n快捷键：\n  Ctrl+O       打开文件\n  Ctrl+S       保存\n  Ctrl+Shift+S 另存为\n  Ctrl+1/2/3   切换 编辑/分屏/预览 模式',
+              detail: t('dialog.aboutDetail'),
             });
           },
         },
@@ -221,10 +259,10 @@ function buildMenu() {
 // ---------- 文件操作 ----------
 async function handleOpenFile() {
   const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
-    title: '打开 Markdown 文件',
+    title: t('dialog.openTitle'),
     filters: [
-      { name: 'Markdown 文件', extensions: ['md', 'markdown', 'txt'] },
-      { name: '所有文件', extensions: ['*'] },
+      { name: t('filter.markdown'), extensions: ['md', 'markdown', 'txt'] },
+      { name: t('filter.all'), extensions: ['*'] },
     ],
     properties: ['openFile'],
   });
@@ -242,9 +280,9 @@ function handleSaveFile(filePath, content) {
 
 async function handleSaveAs(content, defaultName) {
   const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
-    title: '保存 Markdown 文件',
-    defaultPath: defaultName || '未命名.md',
-    filters: [{ name: 'Markdown 文件', extensions: ['md'] }],
+    title: t('dialog.saveTitle'),
+    defaultPath: defaultName || (t('status.unnamed') + '.md'),
+    filters: [{ name: t('filter.markdown'), extensions: ['md'] }],
   });
   if (canceled || !filePath) return null;
   fs.writeFileSync(filePath, content, 'utf-8');
@@ -253,9 +291,9 @@ async function handleSaveAs(content, defaultName) {
 
 async function handleExportHtml(html, defaultName) {
   const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
-    title: '导出为 HTML',
+    title: t('dialog.exportHtmlTitle'),
     defaultPath: (defaultName || 'document') + '.html',
-    filters: [{ name: 'HTML 文件', extensions: ['html'] }],
+    filters: [{ name: t('filter.html'), extensions: ['html'] }],
   });
   if (canceled || !filePath) return null;
   fs.writeFileSync(filePath, html, 'utf-8');
@@ -264,9 +302,9 @@ async function handleExportHtml(html, defaultName) {
 
 async function handleExportPdf(html, defaultName) {
   const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
-    title: '导出为 PDF',
+    title: t('dialog.exportPdfTitle'),
     defaultPath: (defaultName || 'document') + '.pdf',
-    filters: [{ name: 'PDF 文件', extensions: ['pdf'] }],
+    filters: [{ name: t('filter.pdf'), extensions: ['pdf'] }],
   });
   if (canceled || !filePath) return null;
 
@@ -302,6 +340,14 @@ function getDefaultDocPath() {
 
 // ---------- IPC 注册 ----------
 function registerIpc() {
+  // 语言文件
+  ipcMain.handle('get-locale', (_e, lang) => loadLocaleDict(lang));
+
+  // 切换语言（渲染进程发起）
+  ipcMain.on('set-language', (_e, lang) => {
+    applyLanguage(lang, false);
+  });
+
   // 默认打开 example.md（实际存在的示例文档）
   ipcMain.handle('get-default-doc', () => {
     const filePath = getDefaultDocPath();
@@ -381,7 +427,7 @@ if (!gotLock) {
 
   app.whenReady().then(() => {
     registerIpc();
-    buildMenu();
+    applyLanguage('zh-CN', false);
     createSplashWindow();
     createWindow();
 

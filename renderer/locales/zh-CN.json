@@ -1,0 +1,83 @@
+{
+  "btn": {
+    "new": "新建",
+    "open": "打开",
+    "save": "保存",
+    "saveAs": "另存为",
+    "edit": "编辑",
+    "split": "分屏",
+    "preview": "预览",
+    "exportHtml": "导出 HTML",
+    "exportPdf": "导出 PDF"
+  },
+  "title": {
+    "new": "新建文档 (Ctrl+N)",
+    "open": "打开文件 (Ctrl+O)",
+    "save": "保存 (Ctrl+S)",
+    "saveAs": "另存为 (Ctrl+Shift+S)",
+    "edit": "编辑模式 (Ctrl+1)",
+    "split": "分屏模式 (Ctrl+2)",
+    "preview": "预览模式 (Ctrl+3)",
+    "exportHtml": "导出为 HTML (Ctrl+Shift+E)",
+    "exportPdf": "导出为 PDF (Ctrl+Shift+P)",
+    "divider": "拖拽调整分屏比例",
+    "language": "语言"
+  },
+  "editor": {
+    "placeholder": "在此输入 Markdown 内容…"
+  },
+  "status": {
+    "unnamed": "未命名",
+    "words": "字",
+    "lines": "行"
+  },
+  "menu": {
+    "file": "文件",
+    "view": "视图",
+    "help": "帮助",
+    "language": "语言",
+    "new": "新建",
+    "open": "打开…",
+    "save": "保存",
+    "saveAs": "另存为…",
+    "exportHtml": "导出为 HTML…",
+    "exportPdf": "导出为 PDF…",
+    "quit": "退出",
+    "close": "关闭窗口",
+    "editMode": "编辑模式",
+    "splitMode": "分屏模式",
+    "previewMode": "预览模式",
+    "reload": "重新加载",
+    "devTools": "开发者工具",
+    "resetZoom": "实际大小",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "about": "关于"
+  },
+  "dialog": {
+    "openTitle": "打开 Markdown 文件",
+    "saveTitle": "保存 Markdown 文件",
+    "exportHtmlTitle": "导出为 HTML",
+    "exportPdfTitle": "导出为 PDF",
+    "unsavedTitle": "未保存的修改",
+    "unsavedMessage": "当前文档有未保存的修改。",
+    "unsavedDetail": "是否在关闭前保存？",
+    "save": "保存",
+    "dontSave": "不保存",
+    "cancel": "取消",
+    "aboutTitle": "关于",
+    "aboutDetail": "一个轻量的桌面 Markdown 渲染器。\n\n功能：\n  · 分屏实时预览\n  · 代码高亮（highlight.js）\n  · 导出 HTML / PDF\n\n快捷键：\n  Ctrl+O       打开文件\n  Ctrl+S       保存\n  Ctrl+Shift+S 另存为\n  Ctrl+1/2/3   切换 编辑/分屏/预览 模式"
+  },
+  "filter": {
+    "markdown": "Markdown 文件",
+    "all": "所有文件",
+    "html": "HTML 文件",
+    "pdf": "PDF 文件"
+  },
+  "lang": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "ja": "日本語"
+  }
+}

@@ -15,32 +15,38 @@
   <!-- 工具栏 -->
   <header class="toolbar">
     <div class="toolbar-group">
-      <button class="btn" id="btn-new" title="新建文档 (Ctrl+N)">新建</button>
-      <button class="btn" id="btn-open" title="打开文件 (Ctrl+O)">打开</button>
-      <button class="btn" id="btn-save" title="保存 (Ctrl+S)">保存</button>
-      <button class="btn" id="btn-save-as" title="另存为 (Ctrl+Shift+S)">另存为</button>
+      <button class="btn" id="btn-new" data-i18n="btn.new" data-i18n-title="title.new">新建</button>
+      <button class="btn" id="btn-open" data-i18n="btn.open" data-i18n-title="title.open">打开</button>
+      <button class="btn" id="btn-save" data-i18n="btn.save" data-i18n-title="title.save">保存</button>
+      <button class="btn" id="btn-save-as" data-i18n="btn.saveAs" data-i18n-title="title.saveAs">另存为</button>
     </div>
 
     <div class="toolbar-group toolbar-center">
       <div class="mode-switch" role="tablist">
-        <button class="mode-btn" data-mode="edit" title="编辑模式 (Ctrl+1)">编辑</button>
-        <button class="mode-btn active" data-mode="split" title="分屏模式 (Ctrl+2)">分屏</button>
-        <button class="mode-btn" data-mode="preview" title="预览模式 (Ctrl+3)">预览</button>
+        <button class="mode-btn" data-mode="edit" data-i18n="btn.edit" data-i18n-title="title.edit">编辑</button>
+        <button class="mode-btn active" data-mode="split" data-i18n="btn.split" data-i18n-title="title.split">分屏</button>
+        <button class="mode-btn" data-mode="preview" data-i18n="btn.preview" data-i18n-title="title.preview">预览</button>
       </div>
     </div>
 
     <div class="toolbar-group">
-      <button class="btn" id="btn-export-html" title="导出为 HTML (Ctrl+Shift+E)">导出 HTML</button>
-      <button class="btn" id="btn-export-pdf" title="导出为 PDF (Ctrl+Shift+P)">导出 PDF</button>
+      <button class="btn" id="btn-export-html" data-i18n="btn.exportHtml" data-i18n-title="title.exportHtml">导出 HTML</button>
+      <button class="btn" id="btn-export-pdf" data-i18n="btn.exportPdf" data-i18n-title="title.exportPdf">导出 PDF</button>
+      <select id="lang-select" data-i18n-title="title.language" title="语言">
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
     </div>
   </header>
 
   <!-- 工作区 -->
   <main class="workspace">
     <section class="pane editor-pane" id="editor-pane">
-      <textarea id="editor" spellcheck="false" placeholder="在此输入 Markdown 内容…"></textarea>
+      <textarea id="editor" spellcheck="false" data-i18n-placeholder="editor.placeholder" placeholder="在此输入 Markdown 内容…"></textarea>
     </section>
-    <div class="divider" id="divider" title="拖拽调整分屏比例"></div>
+    <div class="divider" id="divider" data-i18n-title="title.divider" title="拖拽调整分屏比例"></div>
     <section class="pane preview-pane" id="preview-pane">
       <article class="markdown-body" id="preview"></article>
     </section>

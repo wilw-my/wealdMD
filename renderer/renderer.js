@@ -14,6 +14,43 @@ const statusLines = document.getElementById('status-lines');
 let currentFilePath = null; // 当前文件绝对路径（null 表示新文档）
 let dirty = false;          // 是否存在未保存修改
 
+// ---------- 国际化 ----------
+let i18n = {};              // 当前语言字典
+let currentLang = 'zh-CN';  // 当前语言
+const LANG_STORAGE_KEY = 'wealdMD.lang';
+
+function t(key) {
+  const v = key.split('.').reduce((o, k) => (o && o[k] !== undefined ? o[k] : undefined), i18n);
+  return v === undefined ? key : v;
+}
+
+function applyLocale() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = t(el.dataset.i18nTitle);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+}
+
+async function loadLocale(lang) {
+  const dict = await window.mdAPI.getLocale(lang);
+  i18n = dict || {};
+  currentLang = lang;
+  applyLocale();
+  updateTitle();
+  updateStatus();
+}
+
+function setLanguage(lang) {
+  localStorage.setItem(LANG_STORAGE_KEY, lang);
+  window.mdAPI.setLanguage(lang);
+  loadLocale(lang);
+}
+
 // ---------- marked 配置 ----------
 marked.use({ gfm: true, breaks: true });
 
@@ -76,21 +113,21 @@ function setDirty(value) {
 }
 
 function updateTitle() {
-  const base = currentFilePath ? basename(currentFilePath) : '未命名';
+  const base = currentFilePath ? basename(currentFilePath) : t('status.unnamed');
   const mark = dirty ? '● ' : '';
   window.mdAPI.updateTitle(mark + base + ' - wealdMD');
 }
 
 function updateStatus() {
-  const base = currentFilePath ? basename(currentFilePath) : '未命名';
+  const base = currentFilePath ? basename(currentFilePath) : t('status.unnamed');
   statusFile.textContent = base;
   statusFile.classList.toggle('dirty', dirty);
 
   const text = editor.value;
   const chars = text.replace(/\s/g, '').length;
   const lines = text.length === 0 ? 0 : text.split('\n').length;
-  statusWords.textContent = chars + ' 字';
-  statusLines.textContent = lines + ' 行';
+  statusWords.textContent = chars + ' ' + t('status.words');
+  statusLines.textContent = lines + ' ' + t('status.lines');
 }
 
 // ---------- 文件操作 ----------
@@ -305,7 +342,27 @@ async function loadStartup() {
   }
 }
 
-loadStartup();
+// 语言选择器
+const langSelect = document.getElementById('lang-select');
+langSelect.addEventListener('change', (e) => setLanguage(e.target.value));
+
+// 初始化：先加载语言，再加载文档
+async function init() {
+  const savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'zh-CN';
+  langSelect.value = savedLang;
+  await loadLocale(savedLang);
+  window.mdAPI.setLanguage(savedLang);
+  await loadStartup();
+}
+
+init();
+
+// 主进程菜单切换语言时，同步渲染进程
+window.mdAPI.onLanguageChanged((lang) => {
+  langSelect.value = lang;
+  localStorage.setItem(LANG_STORAGE_KEY, lang);
+  loadLocale(lang);
+});
 
 // 已运行实例接收命令行打开的后续文件
 window.mdAPI.onOpenFilePath((filePath) => {

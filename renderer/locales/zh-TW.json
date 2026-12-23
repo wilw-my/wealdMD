@@ -1,0 +1,83 @@
+{
+  "btn": {
+    "new": "新建",
+    "open": "開啟",
+    "save": "儲存",
+    "saveAs": "另存新檔",
+    "edit": "編輯",
+    "split": "分割",
+    "preview": "預覽",
+    "exportHtml": "匯出 HTML",
+    "exportPdf": "匯出 PDF"
+  },
+  "title": {
+    "new": "新增文件 (Ctrl+N)",
+    "open": "開啟檔案 (Ctrl+O)",
+    "save": "儲存 (Ctrl+S)",
+    "saveAs": "另存新檔 (Ctrl+Shift+S)",
+    "edit": "編輯模式 (Ctrl+1)",
+    "split": "分割模式 (Ctrl+2)",
+    "preview": "預覽模式 (Ctrl+3)",
+    "exportHtml": "匯出為 HTML (Ctrl+Shift+E)",
+    "exportPdf": "匯出為 PDF (Ctrl+Shift+P)",
+    "divider": "拖曳調整分割比例",
+    "language": "語言"
+  },
+  "editor": {
+    "placeholder": "在此輸入 Markdown 內容…"
+  },
+  "status": {
+    "unnamed": "未命名",
+    "words": "字",
+    "lines": "行"
+  },
+  "menu": {
+    "file": "檔案",
+    "view": "檢視",
+    "help": "說明",
+    "language": "語言",
+    "new": "新建",
+    "open": "開啟…",
+    "save": "儲存",
+    "saveAs": "另存新檔…",
+    "exportHtml": "匯出為 HTML…",
+    "exportPdf": "匯出為 PDF…",
+    "quit": "結束",
+    "close": "關閉視窗",
+    "editMode": "編輯模式",
+    "splitMode": "分割模式",
+    "previewMode": "預覽模式",
+    "reload": "重新載入",
+    "devTools": "開發者工具",
+    "resetZoom": "實際大小",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "about": "關於"
+  },
+  "dialog": {
+    "openTitle": "開啟 Markdown 檔案",
+    "saveTitle": "儲存 Markdown 檔案",
+    "exportHtmlTitle": "匯出為 HTML",
+    "exportPdfTitle": "匯出為 PDF",
+    "unsavedTitle": "未儲存的修改",
+    "unsavedMessage": "目前文件有未儲存的修改。",
+    "unsavedDetail": "是否在關閉前儲存？",
+    "save": "儲存",
+    "dontSave": "不儲存",
+    "cancel": "取消",
+    "aboutTitle": "關於",
+    "aboutDetail": "一個輕量的桌面 Markdown 渲染器。\n\n功能：\n  · 分割即時預覽\n  · 程式碼高亮（highlight.js）\n  · 匯出 HTML / PDF\n\n快捷鍵：\n  Ctrl+O       開啟檔案\n  Ctrl+S       儲存\n  Ctrl+Shift+S 另存新檔\n  Ctrl+1/2/3   切換 編輯/分割/預覽 模式"
+  },
+  "filter": {
+    "markdown": "Markdown 檔案",
+    "all": "所有檔案",
+    "html": "HTML 檔案",
+    "pdf": "PDF 檔案"
+  },
+  "lang": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "ja": "日本語"
+  }
+}

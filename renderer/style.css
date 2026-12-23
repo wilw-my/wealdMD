@@ -66,6 +66,20 @@ body {
 .btn:hover { background: #eaeef2; border-color: var(--border); }
 .btn:active { background: #dde3e8; }
 
+/* 语言选择器 */
+#lang-select {
+  height: 28px;
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+}
+#lang-select:hover { border-color: var(--accent); }
+
 .mode-switch {
   display: inline-flex;
   background: #eaeef2;

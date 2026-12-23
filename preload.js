@@ -22,6 +22,19 @@ contextBridge.exposeInMainWorld('mdAPI', {
   // 读取默认示例文档 example.md
   getDefaultDoc: () => ipcRenderer.invoke('get-default-doc'),
 
+  // 读取语言文件
+  getLocale: (lang) => ipcRenderer.invoke('get-locale', lang),
+
+  // 通知主进程切换语言（重建菜单）
+  setLanguage: (lang) => ipcRenderer.send('set-language', lang),
+
+  // 监听主进程的语言切换（菜单切换语言时）
+  onLanguageChanged: (callback) => {
+    const listener = (_event, lang) => callback(lang);
+    ipcRenderer.on('language-changed', listener);
+    return () => ipcRenderer.removeListener('language-changed', listener);
+  },
+
   // 命令行传入的启动文件路径
   getStartupFile: () => ipcRenderer.invoke('get-startup-file'),
 

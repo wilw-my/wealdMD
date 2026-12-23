@@ -1,0 +1,83 @@
+{
+  "btn": {
+    "new": "新規",
+    "open": "開く",
+    "save": "保存",
+    "saveAs": "名前を付けて保存",
+    "edit": "編集",
+    "split": "分割",
+    "preview": "プレビュー",
+    "exportHtml": "HTML 出力",
+    "exportPdf": "PDF 出力"
+  },
+  "title": {
+    "new": "新規ドキュメント (Ctrl+N)",
+    "open": "ファイルを開く (Ctrl+O)",
+    "save": "保存 (Ctrl+S)",
+    "saveAs": "名前を付けて保存 (Ctrl+Shift+S)",
+    "edit": "編集モード (Ctrl+1)",
+    "split": "分割モード (Ctrl+2)",
+    "preview": "プレビューモード (Ctrl+3)",
+    "exportHtml": "HTML として出力 (Ctrl+Shift+E)",
+    "exportPdf": "PDF として出力 (Ctrl+Shift+P)",
+    "divider": "ドラッグで分割比率を調整",
+    "language": "言語"
+  },
+  "editor": {
+    "placeholder": "ここに Markdown を入力…"
+  },
+  "status": {
+    "unnamed": "無題",
+    "words": "文字",
+    "lines": "行"
+  },
+  "menu": {
+    "file": "ファイル",
+    "view": "表示",
+    "help": "ヘルプ",
+    "language": "言語",
+    "new": "新規",
+    "open": "開く…",
+    "save": "保存",
+    "saveAs": "名前を付けて保存…",
+    "exportHtml": "HTML として出力…",
+    "exportPdf": "PDF として出力…",
+    "quit": "終了",
+    "close": "ウィンドウを閉じる",
+    "editMode": "編集モード",
+    "splitMode": "分割モード",
+    "previewMode": "プレビューモード",
+    "reload": "再読み込み",
+    "devTools": "開発者ツール",
+    "resetZoom": "実際のサイズ",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "about": "バージョン情報"
+  },
+  "dialog": {
+    "openTitle": "Markdown ファイルを開く",
+    "saveTitle": "Markdown ファイルを保存",
+    "exportHtmlTitle": "HTML として出力",
+    "exportPdfTitle": "PDF として出力",
+    "unsavedTitle": "未保存の変更",
+    "unsavedMessage": "現在のドキュメントには未保存の変更があります。",
+    "unsavedDetail": "閉じる前に保存しますか？",
+    "save": "保存",
+    "dontSave": "保存しない",
+    "cancel": "キャンセル",
+    "aboutTitle": "バージョン情報",
+    "aboutDetail": "軽量なデスクトップ Markdown レンダラー。\n\n機能：\n  · 分割ライブプレビュー\n  · シンタックスハイライト（highlight.js）\n  · HTML / PDF 出力\n\nショートカット：\n  Ctrl+O       ファイルを開く\n  Ctrl+S       保存\n  Ctrl+Shift+S 名前を付けて保存\n  Ctrl+1/2/3   編集 / 分割 / プレビュー 切替"
+  },
+  "filter": {
+    "markdown": "Markdown ファイル",
+    "all": "すべてのファイル",
+    "html": "HTML ファイル",
+    "pdf": "PDF ファイル"
+  },
+  "lang": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "ja": "日本語"
+  }
+}

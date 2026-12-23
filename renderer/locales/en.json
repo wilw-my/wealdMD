@@ -1,0 +1,83 @@
+{
+  "btn": {
+    "new": "New",
+    "open": "Open",
+    "save": "Save",
+    "saveAs": "Save As",
+    "edit": "Edit",
+    "split": "Split",
+    "preview": "Preview",
+    "exportHtml": "Export HTML",
+    "exportPdf": "Export PDF"
+  },
+  "title": {
+    "new": "New Document (Ctrl+N)",
+    "open": "Open File (Ctrl+O)",
+    "save": "Save (Ctrl+S)",
+    "saveAs": "Save As (Ctrl+Shift+S)",
+    "edit": "Edit Mode (Ctrl+1)",
+    "split": "Split Mode (Ctrl+2)",
+    "preview": "Preview Mode (Ctrl+3)",
+    "exportHtml": "Export as HTML (Ctrl+Shift+E)",
+    "exportPdf": "Export as PDF (Ctrl+Shift+P)",
+    "divider": "Drag to resize panes",
+    "language": "Language"
+  },
+  "editor": {
+    "placeholder": "Enter Markdown here…"
+  },
+  "status": {
+    "unnamed": "Untitled",
+    "words": "chars",
+    "lines": "lines"
+  },
+  "menu": {
+    "file": "File",
+    "view": "View",
+    "help": "Help",
+    "language": "Language",
+    "new": "New",
+    "open": "Open…",
+    "save": "Save",
+    "saveAs": "Save As…",
+    "exportHtml": "Export as HTML…",
+    "exportPdf": "Export as PDF…",
+    "quit": "Quit",
+    "close": "Close Window",
+    "editMode": "Edit Mode",
+    "splitMode": "Split Mode",
+    "previewMode": "Preview Mode",
+    "reload": "Reload",
+    "devTools": "Developer Tools",
+    "resetZoom": "Actual Size",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "about": "About"
+  },
+  "dialog": {
+    "openTitle": "Open Markdown File",
+    "saveTitle": "Save Markdown File",
+    "exportHtmlTitle": "Export as HTML",
+    "exportPdfTitle": "Export as PDF",
+    "unsavedTitle": "Unsaved Changes",
+    "unsavedMessage": "The current document has unsaved changes.",
+    "unsavedDetail": "Save before closing?",
+    "save": "Save",
+    "dontSave": "Don't Save",
+    "cancel": "Cancel",
+    "aboutTitle": "About",
+    "aboutDetail": "A lightweight desktop Markdown renderer.\n\nFeatures:\n  · Live split-pane preview\n  · Syntax highlighting (highlight.js)\n  · Export to HTML / PDF\n\nShortcuts:\n  Ctrl+O       Open file\n  Ctrl+S       Save\n  Ctrl+Shift+S Save As\n  Ctrl+1/2/3   Switch Edit / Split / Preview modes"
+  },
+  "filter": {
+    "markdown": "Markdown Files",
+    "all": "All Files",
+    "html": "HTML Files",
+    "pdf": "PDF Files"
+  },
+  "lang": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "ja": "日本語"
+  }
+}
