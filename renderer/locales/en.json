@@ -8,7 +8,8 @@
     "split": "Split",
     "preview": "Preview",
     "exportHtml": "Export HTML",
-    "exportPdf": "Export PDF"
+    "exportPdf": "Export PDF",
+    "toc": "Outline"
   },
   "title": {
     "new": "New Document (Ctrl+N)",
@@ -21,7 +22,9 @@
     "exportHtml": "Export as HTML (Ctrl+Shift+E)",
     "exportPdf": "Export as PDF (Ctrl+Shift+P)",
     "divider": "Drag to resize panes",
-    "language": "Language"
+    "language": "Language",
+    "toc": "Toggle Outline",
+    "theme": "Toggle Theme"
   },
   "editor": {
     "placeholder": "Enter Markdown here…"
@@ -30,6 +33,9 @@
     "unnamed": "Untitled",
     "words": "chars",
     "lines": "lines"
+  },
+  "toc": {
+    "title": "Outline"
   },
   "menu": {
     "file": "File",

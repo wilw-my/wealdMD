@@ -51,6 +51,44 @@ function setLanguage(lang) {
   loadLocale(lang);
 }
 
+// ---------- 主题 ----------
+const THEME_STORAGE_KEY = 'wealdMD.theme';
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.body.classList.toggle('theme-dark', isDark);
+  document.getElementById('hljs-light').disabled = isDark;
+  document.getElementById('hljs-dark').disabled = !isDark;
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.contains('theme-dark');
+  const next = isDark ? 'light' : 'dark';
+  localStorage.setItem(THEME_STORAGE_KEY, next);
+  applyTheme(next);
+}
+
+// ---------- 大纲目录 ----------
+const tocPanel = document.getElementById('toc-panel');
+const tocContent = document.getElementById('toc-content');
+
+function buildToc() {
+  const headings = Array.from(preview.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+  if (headings.length === 0) {
+    tocContent.innerHTML = '';
+    return;
+  }
+  tocContent.innerHTML = headings.map((h, i) => {
+    const level = parseInt(h.tagName.charAt(1), 10);
+    return '<a class="toc-item toc-level-' + level + '" data-idx="' + i + '">' + escapeHtml(h.textContent.trim()) + '</a>';
+  }).join('');
+  tocContent.querySelectorAll('.toc-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      headings[parseInt(item.dataset.idx, 10)].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
 // ---------- marked 配置 ----------
 marked.use({ gfm: true, breaks: true });
 
@@ -102,6 +140,8 @@ function renderPreview() {
       /* 高亮失败则保留原始内容 */
     }
   });
+
+  buildToc();
 }
 
 // ---------- 状态更新 ----------
@@ -261,6 +301,8 @@ document.getElementById('btn-save').addEventListener('click', save);
 document.getElementById('btn-save-as').addEventListener('click', saveAs);
 document.getElementById('btn-export-html').addEventListener('click', exportHtml);
 document.getElementById('btn-export-pdf').addEventListener('click', exportPdf);
+document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+document.getElementById('btn-toc').addEventListener('click', () => tocPanel.classList.toggle('hidden'));
 
 document.querySelectorAll('.mode-btn').forEach((btn) => {
   btn.addEventListener('click', () => setMode(btn.dataset.mode));
@@ -352,6 +394,7 @@ async function init() {
   langSelect.value = savedLang;
   await loadLocale(savedLang);
   window.mdAPI.setLanguage(savedLang);
+  applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
   await loadStartup();
 }
 

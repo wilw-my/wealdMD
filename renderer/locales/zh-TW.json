@@ -8,7 +8,8 @@
     "split": "分割",
     "preview": "預覽",
     "exportHtml": "匯出 HTML",
-    "exportPdf": "匯出 PDF"
+    "exportPdf": "匯出 PDF",
+    "toc": "大綱"
   },
   "title": {
     "new": "新增文件 (Ctrl+N)",
@@ -21,7 +22,9 @@
     "exportHtml": "匯出為 HTML (Ctrl+Shift+E)",
     "exportPdf": "匯出為 PDF (Ctrl+Shift+P)",
     "divider": "拖曳調整分割比例",
-    "language": "語言"
+    "language": "語言",
+    "toc": "顯示/隱藏大綱",
+    "theme": "切換主題"
   },
   "editor": {
     "placeholder": "在此輸入 Markdown 內容…"
@@ -30,6 +33,9 @@
     "unnamed": "未命名",
     "words": "字",
     "lines": "行"
+  },
+  "toc": {
+    "title": "大綱"
   },
   "menu": {
     "file": "檔案",

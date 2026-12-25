@@ -8,7 +8,8 @@
     "split": "分屏",
     "preview": "预览",
     "exportHtml": "导出 HTML",
-    "exportPdf": "导出 PDF"
+    "exportPdf": "导出 PDF",
+    "toc": "大纲"
   },
   "title": {
     "new": "新建文档 (Ctrl+N)",
@@ -21,7 +22,9 @@
     "exportHtml": "导出为 HTML (Ctrl+Shift+E)",
     "exportPdf": "导出为 PDF (Ctrl+Shift+P)",
     "divider": "拖拽调整分屏比例",
-    "language": "语言"
+    "language": "语言",
+    "toc": "显示/隐藏大纲",
+    "theme": "切换主题"
   },
   "editor": {
     "placeholder": "在此输入 Markdown 内容…"
@@ -30,6 +33,9 @@
     "unnamed": "未命名",
     "words": "字",
     "lines": "行"
+  },
+  "toc": {
+    "title": "大纲"
   },
   "menu": {
     "file": "文件",

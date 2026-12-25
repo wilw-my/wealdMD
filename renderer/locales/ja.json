@@ -8,7 +8,8 @@
     "split": "分割",
     "preview": "プレビュー",
     "exportHtml": "HTML 出力",
-    "exportPdf": "PDF 出力"
+    "exportPdf": "PDF 出力",
+    "toc": "目次"
   },
   "title": {
     "new": "新規ドキュメント (Ctrl+N)",
@@ -21,7 +22,9 @@
     "exportHtml": "HTML として出力 (Ctrl+Shift+E)",
     "exportPdf": "PDF として出力 (Ctrl+Shift+P)",
     "divider": "ドラッグで分割比率を調整",
-    "language": "言語"
+    "language": "言語",
+    "toc": "目次の表示切替",
+    "theme": "テーマ切替"
   },
   "editor": {
     "placeholder": "ここに Markdown を入力…"
@@ -30,6 +33,9 @@
     "unnamed": "無題",
     "words": "文字",
     "lines": "行"
+  },
+  "toc": {
+    "title": "目次"
   },
   "menu": {
     "file": "ファイル",
